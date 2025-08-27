@@ -1,160 +1,187 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { getRandomSentence, type SentenceMode } from '@/data/sentences';
+import { getRandomWords, type WordMode } from '@/data/sentences';
 
 export interface TypingStats {
   wpm: number;
   accuracy: number;
-  timeTaken: number;
+  timeElapsed: number;
   correctChars: number;
   totalChars: number;
 }
 
 export const useTypingTest = () => {
-  const [sentence, setSentence] = useState<string>('');
-  const [currentIndex, setCurrentIndex] = useState<number>(0);
+  const [words, setWords] = useState<string[]>([]);
+  const [currentWordIndex, setCurrentWordIndex] = useState<number>(0);
+  const [currentCharIndex, setCurrentCharIndex] = useState<number>(0);
   const [userInput, setUserInput] = useState<string>('');
   const [isTestActive, setIsTestActive] = useState<boolean>(false);
   const [isTestComplete, setIsTestComplete] = useState<boolean>(false);
   const [stats, setStats] = useState<TypingStats | null>(null);
-  const [currentMode, setCurrentMode] = useState<SentenceMode>('english');
+  const [currentMode, setCurrentMode] = useState<WordMode>('english');
   
   const startTimeRef = useRef<number | null>(null);
   const correctCharsRef = useRef<number>(0);
-  const sentenceRef = useRef<string>('');
+  const totalCharsRef = useRef<number>(0);
+  const wordsRef = useRef<string[]>([]);
 
-  // Initialize with a random sentence
+  // Initialize with random words
   useEffect(() => {
-    const newSentence = getRandomSentence(currentMode);
-    setSentence(newSentence);
-    sentenceRef.current = newSentence;
+    const newWords = getRandomWords(currentMode, 500);
+    setWords(newWords);
+    wordsRef.current = newWords;
+    setCurrentWordIndex(0);
+    setCurrentCharIndex(0);
+    setUserInput('');
+    setIsTestActive(false);
+    setIsTestComplete(false);
+    setStats(null);
   }, [currentMode]);
 
-  const calculateStats = useCallback((endTime: number, finalUserInput: string): TypingStats => {
-    const timeTakenMs = endTime - (startTimeRef.current || endTime);
-    const timeTakenMinutes = timeTakenMs / 60000;
-    const timeTakenSeconds = timeTakenMs / 1000;
-    
-    const correctChars = correctCharsRef.current;
-    const totalChars = finalUserInput.length;
-    
-    // Calculate words (assuming average word length of 5 characters)
-    const wordsTyped = correctChars / 5;
-    const wpm = Math.round(wordsTyped / timeTakenMinutes) || 0;
-    const accuracy = totalChars > 0 ? Math.round((correctChars / totalChars) * 100) : 0;
-
-    return {
-      wpm,
-      accuracy,
-      timeTaken: parseFloat(timeTakenSeconds.toFixed(1)),
-      correctChars,
-      totalChars
-    };
+  const calculateStats = useCallback(() => {
+    if (startTimeRef.current) {
+      const endTime = Date.now();
+      const timeElapsed = (endTime - startTimeRef.current) / 1000; // in seconds
+      const timeElapsedMinutes = timeElapsed / 60;
+      const wordsTyped = totalCharsRef.current / 5; // standard word length
+      const wpm = Math.round(wordsTyped / timeElapsedMinutes);
+      const accuracy = totalCharsRef.current > 0 ? Math.round((correctCharsRef.current / totalCharsRef.current) * 100) : 0;
+      
+      setStats({
+        wpm,
+        accuracy,
+        timeElapsed: Math.round(timeElapsed),
+        correctChars: correctCharsRef.current,
+        totalChars: totalCharsRef.current
+      });
+    }
   }, []);
 
   const startNewTest = useCallback(() => {
-    const newSentence = getRandomSentence(currentMode);
-    setSentence(newSentence);
-    sentenceRef.current = newSentence;
-    setCurrentIndex(0);
+    const newWords = getRandomWords(currentMode, 500);
+    setWords(newWords);
+    wordsRef.current = newWords;
+    setCurrentWordIndex(0);
+    setCurrentCharIndex(0);
     setUserInput('');
     setIsTestActive(false);
     setIsTestComplete(false);
     setStats(null);
     startTimeRef.current = null;
     correctCharsRef.current = 0;
+    totalCharsRef.current = 0;
   }, [currentMode]);
 
-  const changeMode = useCallback((mode: SentenceMode) => {
+  const changeMode = useCallback((mode: WordMode) => {
     setCurrentMode(mode);
-    // Auto-start new test when mode changes
-    setTimeout(() => {
-      const newSentence = getRandomSentence(mode);
-      setSentence(newSentence);
-      sentenceRef.current = newSentence;
-      setCurrentIndex(0);
-      setUserInput('');
-      setIsTestActive(false);
-      setIsTestComplete(false);
-      setStats(null);
-      startTimeRef.current = null;
-      correctCharsRef.current = 0;
-    }, 100);
   }, []);
 
   const completeTest = useCallback(() => {
-    if (!isTestActive) return;
+    if (isTestActive) {
+      calculateStats();
+      setIsTestComplete(true);
+      setIsTestActive(false);
+    }
+  }, [isTestActive, calculateStats]);
+
+  const getCharacterStatus = useCallback((wordIndex: number, charIndex: number) => {
+    const wordStart = words.slice(0, wordIndex).reduce((acc, word) => acc + word.length + 1, 0);
+    const absoluteCharIndex = wordStart + charIndex;
     
-    const endTime = Date.now();
-    const finalStats = calculateStats(endTime, userInput);
+    if (absoluteCharIndex >= userInput.length) {
+      return 'pending';
+    }
     
-    setStats(finalStats);
-    setIsTestComplete(true);
-    setIsTestActive(false);
-  }, [isTestActive, userInput, calculateStats]);
+    const expectedChar = wordIndex < words.length && charIndex < words[wordIndex].length 
+      ? words[wordIndex][charIndex] 
+      : ' ';
+    const typedChar = userInput[absoluteCharIndex];
+    
+    return expectedChar === typedChar ? 'correct' : 'incorrect';
+  }, [words, userInput]);
 
   const handleKeyPress = useCallback((key: string) => {
     if (isTestComplete) return;
 
-    // Start test on first keypress (ignore Enter)
-    if (!isTestActive && key !== 'Enter' && key.length === 1) {
+    // Start test on first keypress
+    if (!isTestActive && key.length === 1) {
       setIsTestActive(true);
       startTimeRef.current = Date.now();
-      correctCharsRef.current = 0;
     }
 
-    // Ignore Enter key completely
-    if (key === 'Enter') {
-      return;
-    }
-
-    // Handle Backspace
     if (key === 'Backspace') {
-      if (currentIndex > 0) {
-        setCurrentIndex(prev => prev - 1);
-        setUserInput(prev => prev.slice(0, -1));
-        // Recalculate correct chars
-        const newInput = userInput.slice(0, -1);
-        correctCharsRef.current = 0;
-        for (let i = 0; i < newInput.length; i++) {
-          if (newInput[i] === sentenceRef.current[i]) {
-            correctCharsRef.current++;
-          }
-        }
-      }
+      setUserInput(prev => prev.slice(0, -1));
       return;
     }
 
-    // Handle regular character input
-    if (currentIndex < sentenceRef.current.length && key.length === 1) {
+    if (key.length === 1) {
       const newInput = userInput + key;
       setUserInput(newInput);
-      setCurrentIndex(prev => prev + 1);
-
-      // Update correct character count
-      if (key === sentenceRef.current[currentIndex]) {
-        correctCharsRef.current++;
+      
+      // Update counters
+      totalCharsRef.current = newInput.length;
+      
+      // Calculate correct characters
+      let correctCount = 0;
+      let wordIndex = 0;
+      let charIndex = 0;
+      
+      for (let i = 0; i < newInput.length && wordIndex < words.length; i++) {
+        if (charIndex >= words[wordIndex].length) {
+          // Space between words
+          if (newInput[i] === ' ') {
+            correctCount++;
+          }
+          wordIndex++;
+          charIndex = 0;
+        } else {
+          // Character within word
+          if (newInput[i] === words[wordIndex][charIndex]) {
+            correctCount++;
+          }
+          charIndex++;
+        }
       }
+      
+      correctCharsRef.current = correctCount;
 
-      // Check if test is complete
-      if (currentIndex + 1 >= sentenceRef.current.length) {
-        setTimeout(completeTest, 100);
+      // Update current position
+      let currentWordIdx = 0;
+      let currentCharIdx = 0;
+      let totalChars = 0;
+      
+      while (currentWordIdx < words.length && totalChars < newInput.length) {
+        if (currentCharIdx >= words[currentWordIdx].length) {
+          totalChars++; // space
+          currentWordIdx++;
+          currentCharIdx = 0;
+        } else {
+          totalChars++;
+          currentCharIdx++;
+        }
+      }
+      
+      setCurrentWordIndex(currentWordIdx);
+      setCurrentCharIndex(currentCharIdx);
+
+      // Complete test after 50 words or 1 minute
+      if (currentWordIdx >= 50 || (startTimeRef.current && Date.now() - startTimeRef.current >= 60000)) {
+        completeTest();
       }
     }
-  }, [isTestComplete, isTestActive, currentIndex, userInput, completeTest]);
+  }, [userInput, words, isTestActive, isTestComplete, completeTest]);
 
-  const getCharacterStatus = useCallback((index: number): 'correct' | 'incorrect' | 'current' | 'pending' => {
-    if (index === currentIndex) return 'current';
-    if (index < userInput.length) {
-      return userInput[index] === sentenceRef.current[index] ? 'correct' : 'incorrect';
-    }
-    return 'pending';
-  }, [currentIndex, userInput]);
+  // Get visible words (3 rows worth)
+  const getVisibleWords = useCallback(() => {
+    return words.slice(Math.max(0, currentWordIndex - 10), currentWordIndex + 40);
+  }, [words, currentWordIndex]);
 
-  const progress = sentence.length > 0 ? (currentIndex / sentence.length) * 100 : 0;
+  const progress = words.length > 0 ? Math.min((currentWordIndex / 50) * 100, 100) : 0;
 
   return {
-    sentence,
-    currentIndex,
+    words: getVisibleWords(),
+    allWords: words,
+    currentWordIndex,
+    currentCharIndex,
     userInput,
     isTestActive,
     isTestComplete,

@@ -4,8 +4,10 @@ import TestResults from '@/components/TestResults';
 
 const TypingTest = () => {
   const {
-    sentence,
-    currentIndex,
+    words,
+    allWords,
+    currentWordIndex,
+    currentCharIndex,
     isTestActive,
     isTestComplete,
     stats,
@@ -111,21 +113,31 @@ const TypingTest = () => {
           {/* Typing Text */}
           <div className="mb-8">
             <div 
-              className="typing-container text-center max-w-3xl mx-auto"
+              className="typing-container text-center max-w-3xl mx-auto text-2xl font-mono leading-relaxed"
               data-testid="typing-text"
             >
-              {sentence.split('').map((char, index) => {
-                const status = getCharacterStatus(index);
-                return (
-                  <span
-                    key={index}
-                    className={`typing-char ${status}`}
-                    data-testid={`char-${index}`}
-                  >
-                    {char}
-                  </span>
-                );
-              })}
+              <div className="flex flex-wrap gap-x-3 gap-y-2 justify-start text-left">
+                {words.map((word, wordIndex) => (
+                  <div key={wordIndex} className="flex relative">
+                    {word.split('').map((char, charIndex) => {
+                      const status = getCharacterStatus(wordIndex, charIndex);
+                      const isCurrentChar = wordIndex === currentWordIndex && charIndex === currentCharIndex;
+                      return (
+                        <span
+                          key={charIndex}
+                          className={`typing-char ${status} ${isCurrentChar ? 'relative' : ''}`}
+                          data-testid={`char-${wordIndex}-${charIndex}`}
+                        >
+                          {char}
+                          {isCurrentChar && (
+                            <span className="absolute -top-0.5 -bottom-0.5 left-0 w-0.5 bg-primary animate-pulse" />
+                          )}
+                        </span>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 

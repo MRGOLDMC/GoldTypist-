@@ -1,29 +1,103 @@
-export const englishSentences = [
-  "The quick brown fox jumps over the lazy dog",
-  "Pack my box with five dozen liquor jugs",
-  "How vexingly quick daft zebras jump",
-  "Waltz bad nymph for quick jigs vex",
-  "Sphinx of black quartz judge my vow",
-  "The five boxing wizards jump quickly",
-  "Jackdaws love my big sphinx of quartz",
-  "Programming is the art of telling another human what one wants the computer to do",
-  "Code is like humor when you have to explain it its bad",
-  "First solve the problem then write the code",
-  "The best error message is the one that never shows up",
-  "Debugging is twice as hard as writing the code in the first place",
-  "Clean code always looks like it was written by someone who cares",
-  "Any fool can write code that a computer can understand",
-  "Good programmers write code that humans can understand",
-  "Experience is the name everyone gives to their mistakes",
-  "The most important property of a program is whether it accomplishes the intention of its user",
-  "Simplicity is the ultimate sophistication in software design",
-  "Talk is cheap show me the code and let the results speak",
-  "Practice makes perfect when learning to type faster",
-  "Speed comes with accuracy and consistent daily practice",
-  "Focus on proper finger placement for better typing rhythm",
-  "Muscle memory develops through repetition and patience",
-  "Good posture helps maintain typing speed and reduces fatigue"
+export const englishWords = [
+  "the", "be", "to", "of", "and", "a", "in", "that", "have", "i", "it", "for", "not", "on", "with", "he", "as", "you", "do", "at",
+  "this", "but", "his", "by", "from", "they", "she", "or", "an", "will", "my", "one", "all", "would", "there", "their", "what",
+  "so", "up", "out", "if", "about", "who", "get", "which", "go", "me", "when", "make", "can", "like", "time", "no", "just",
+  "him", "know", "take", "people", "into", "year", "your", "good", "some", "could", "them", "see", "other", "than", "then",
+  "now", "look", "only", "come", "its", "over", "think", "also", "back", "after", "use", "two", "how", "our", "work", "first",
+  "well", "way", "even", "new", "want", "because", "any", "these", "give", "day", "most", "us", "is", "water", "long", "find",
+  "here", "thing", "great", "become", "between", "old", "through", "man", "much", "before", "right", "try", "same", "should",
+  "home", "around", "another", "came", "three", "high", "upon", "school", "every", "don't", "does", "got", "united", "left",
+  "number", "course", "war", "until", "always", "away", "something", "fact", "though", "water", "less", "public", "put",
+  "think", "almost", "hand", "enough", "far", "took", "head", "yet", "government", "system", "better", "set", "told", "nothing",
+  "night", "end", "why", "called", "didn't", "eyes", "find", "going", "look", "asked", "later", "knew", "let", "say", "says",
+  "here", "each", "which", "do", "name", "following", "just", "came", "men", "read", "needs", "land", "different", "home",
+  "move", "try", "kind", "hand", "picture", "again", "change", "off", "play", "spell", "air", "away", "animal", "house",
+  "point", "page", "letter", "mother", "answer", "found", "study", "still", "learn", "should", "america", "world", "high",
+  "every", "near", "add", "food", "between", "own", "below", "country", "plant", "last", "school", "father", "keep", "tree",
+  "never", "start", "city", "earth", "eye", "light", "thought", "head", "under", "story", "saw", "left", "don't", "few",
+  "while", "along", "might", "close", "something", "seem", "next", "hard", "open", "example", "begin", "life", "always",
+  "those", "both", "paper", "together", "got", "group", "often", "run", "important", "until", "children", "side", "feet",
+  "car", "mile", "night", "walk", "white", "sea", "began", "grow", "took", "river", "four", "carry", "state", "once",
+  "book", "hear", "stop", "without", "second", "later", "miss", "idea", "enough", "eat", "face", "watch", "far", "indian",
+  "really", "almost", "let", "above", "girl", "sometimes", "mountain", "cut", "young", "talk", "soon", "list", "song",
+  "being", "leave", "family", "it's", "body", "music", "color", "stand", "sun", "questions", "fish", "area", "mark",
+  "dog", "horse", "birds", "problem", "complete", "room", "knew", "since", "ever", "piece", "told", "usually", "didn't",
+  "friends", "easy", "heard", "order", "red", "door", "sure", "become", "top", "ship", "across", "today", "during", "short"
 ];
+
+export const pythonWords = [
+  "def", "class", "import", "from", "as", "if", "else", "elif", "for", "while", "in", "not", "and", "or", "is", "None",
+  "True", "False", "try", "except", "finally", "with", "lambda", "return", "yield", "global", "nonlocal", "pass", "break",
+  "continue", "raise", "assert", "del", "async", "await", "self", "init", "str", "int", "float", "list", "dict", "set",
+  "tuple", "len", "range", "enumerate", "zip", "map", "filter", "sorted", "reversed", "sum", "min", "max", "any", "all",
+  "open", "read", "write", "close", "split", "join", "strip", "replace", "find", "startswith", "endswith", "lower", "upper",
+  "append", "extend", "insert", "remove", "pop", "index", "count", "sort", "reverse", "copy", "clear", "get", "keys",
+  "values", "items", "update", "print", "input", "type", "isinstance", "hasattr", "getattr", "setattr", "delattr",
+  "property", "staticmethod", "classmethod", "super", "vars", "dir", "help", "id", "hash", "repr", "abs", "round",
+  "pow", "divmod", "bin", "hex", "oct", "ord", "chr", "bool", "bytes", "bytearray", "memoryview", "complex", "slice",
+  "object", "callable", "iter", "next", "format", "locals", "globals", "eval", "exec", "compile", "frozenset"
+];
+
+export const htmlWords = [
+  "html", "head", "body", "title", "meta", "link", "script", "style", "div", "span", "p", "h1", "h2", "h3", "h4", "h5",
+  "h6", "a", "img", "ul", "ol", "li", "table", "tr", "td", "th", "thead", "tbody", "tfoot", "form", "input", "button",
+  "select", "option", "textarea", "label", "fieldset", "legend", "nav", "header", "footer", "section", "article", "aside",
+  "main", "figure", "figcaption", "time", "mark", "small", "strong", "em", "code", "pre", "blockquote", "cite", "abbr",
+  "address", "sub", "sup", "ins", "del", "iframe", "embed", "object", "param", "video", "audio", "source", "track",
+  "canvas", "svg", "math", "details", "summary", "dialog", "template", "slot", "class", "id", "src", "href", "alt",
+  "title", "type", "value", "name", "placeholder", "required", "disabled", "readonly", "checked", "selected", "multiple",
+  "size", "maxlength", "minlength", "pattern", "step", "min", "max", "autocomplete", "autofocus", "hidden", "tabindex",
+  "contenteditable", "draggable", "dropzone", "spellcheck", "translate", "dir", "lang", "accesskey", "data", "style",
+  "onclick", "onload", "onchange", "onsubmit", "onmouseover", "onmouseout", "onfocus", "onblur", "onkeydown", "onkeyup"
+];
+
+export const reactWords = [
+  "React", "Component", "useState", "useEffect", "useContext", "useReducer", "useCallback", "useMemo", "useRef", "useImperativeHandle",
+  "useLayoutEffect", "useDebugValue", "createElement", "cloneElement", "isValidElement", "Children", "Fragment", "Suspense",
+  "lazy", "memo", "forwardRef", "createContext", "Provider", "Consumer", "StrictMode", "Profiler", "ErrorBoundary", "Portal",
+  "render", "hydrate", "unmountComponentAtNode", "findDOMNode", "createRef", "props", "state", "setState", "componentDidMount",
+  "componentDidUpdate", "componentWillUnmount", "shouldComponentUpdate", "getSnapshotBeforeUpdate", "componentDidCatch",
+  "getDerivedStateFromError", "getDerivedStateFromProps", "constructor", "super", "this", "bind", "arrow", "function",
+  "const", "let", "var", "import", "export", "default", "from", "as", "jsx", "tsx", "className", "style", "key", "ref",
+  "onClick", "onChange", "onSubmit", "onFocus", "onBlur", "onMouseOver", "onMouseOut", "onKeyDown", "onKeyUp", "preventDefault",
+  "stopPropagation", "target", "currentTarget", "value", "checked", "selected", "disabled", "hidden", "required", "placeholder",
+  "children", "component", "element", "node", "virtual", "dom", "fiber", "reconciliation", "hydration", "server", "client"
+];
+
+export const javascriptWords = [
+  "var", "let", "const", "function", "arrow", "return", "if", "else", "switch", "case", "default", "for", "while", "do",
+  "break", "continue", "try", "catch", "finally", "throw", "new", "delete", "typeof", "instanceof", "in", "this", "super",
+  "class", "extends", "static", "get", "set", "constructor", "prototype", "object", "array", "string", "number", "boolean",
+  "undefined", "null", "true", "false", "NaN", "Infinity", "Math", "Date", "RegExp", "Error", "Promise", "async", "await",
+  "then", "catch", "resolve", "reject", "setTimeout", "setInterval", "clearTimeout", "clearInterval", "console", "log",
+  "warn", "error", "info", "debug", "table", "group", "groupEnd", "time", "timeEnd", "document", "window", "navigator",
+  "location", "history", "localStorage", "sessionStorage", "cookie", "getElementById", "querySelector", "querySelectorAll",
+  "createElement", "appendChild", "removeChild", "addEventListener", "removeEventListener", "preventDefault", "stopPropagation",
+  "fetch", "XMLHttpRequest", "JSON", "parse", "stringify", "encodeURIComponent", "decodeURIComponent", "parseInt", "parseFloat",
+  "isNaN", "isFinite", "eval", "apply", "call", "bind", "map", "filter", "reduce", "forEach", "find", "includes", "indexOf"
+];
+
+export const cssWords = [
+  "display", "position", "top", "right", "bottom", "left", "width", "height", "margin", "padding", "border", "background",
+  "color", "font", "text", "line", "vertical", "horizontal", "align", "justify", "flex", "grid", "float", "clear", "overflow",
+  "visibility", "opacity", "z-index", "transform", "transition", "animation", "box", "shadow", "border-radius", "outline",
+  "cursor", "pointer", "events", "user", "select", "resize", "content", "before", "after", "hover", "focus", "active",
+  "visited", "first", "last", "child", "nth", "not", "pseudo", "class", "element", "selector", "important", "inherit",
+  "initial", "unset", "auto", "none", "block", "inline", "table", "absolute", "relative", "fixed", "static", "sticky",
+  "hidden", "visible", "scroll", "clip", "ellipsis", "nowrap", "break", "word", "white", "space", "letter", "spacing",
+  "decoration", "style", "weight", "size", "family", "variant", "stretch", "sans", "serif", "monospace", "italic", "bold",
+  "normal", "lighter", "bolder", "underline", "overline", "through", "capitalize", "uppercase", "lowercase", "center",
+  "baseline", "middle", "sub", "super", "px", "em", "rem", "vh", "vw", "percent", "deg", "rad", "turn", "ms", "s"
+];
+
+export const wordCollections = {
+  english: englishWords,
+  python: pythonWords,
+  html: htmlWords,
+  react: reactWords,
+  javascript: javascriptWords,
+  css: cssWords
+};
 
 export const pythonSentences = [
   "def calculate_fibonacci(n): return n if n <= 1 else calculate_fibonacci(n-1) + calculate_fibonacci(n-2)",
@@ -90,18 +164,15 @@ export const cssSentences = [
   "background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"
 ];
 
-export const sentenceCollections = {
-  english: englishSentences,
-  python: pythonSentences,
-  html: htmlSentences,
-  react: reactSentences,
-  javascript: javascriptSentences,
-  css: cssSentences
-};
+export type WordMode = keyof typeof wordCollections;
 
-export type SentenceMode = keyof typeof sentenceCollections;
-
-export const getRandomSentence = (mode: SentenceMode = 'english'): string => {
-  const sentences = sentenceCollections[mode];
-  return sentences[Math.floor(Math.random() * sentences.length)];
+export const getRandomWords = (mode: WordMode = 'english', count: number = 200): string[] => {
+  const words = wordCollections[mode];
+  const result: string[] = [];
+  
+  for (let i = 0; i < count; i++) {
+    result.push(words[Math.floor(Math.random() * words.length)]);
+  }
+  
+  return result;
 };
