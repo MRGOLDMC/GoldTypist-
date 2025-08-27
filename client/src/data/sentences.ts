@@ -166,7 +166,32 @@ export const cssSentences = [
 
 export type WordMode = keyof typeof wordCollections;
 
+const sentenceCollections = {
+  english: [],
+  python: pythonSentences,
+  html: htmlSentences,
+  react: reactSentences,
+  javascript: javascriptSentences,
+  css: cssSentences
+};
+
 export const getRandomWords = (mode: WordMode = 'english', count: number = 200): string[] => {
+  // For code modes, use sentences instead of random words
+  if (mode !== 'english') {
+    const sentences = sentenceCollections[mode];
+    const result: string[] = [];
+    
+    // Repeat sentences and split them into words to reach the desired count
+    while (result.length < count && sentences.length > 0) {
+      const randomSentence = sentences[Math.floor(Math.random() * sentences.length)];
+      const words = randomSentence.split(' ');
+      result.push(...words);
+    }
+    
+    return result.slice(0, count);
+  }
+  
+  // For English mode, use random words as before
   const words = wordCollections[mode];
   const result: string[] = [];
   
