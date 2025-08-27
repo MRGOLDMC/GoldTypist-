@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useTypingTest } from '@/hooks/useTypingTest';
-import TestResults from './TestResults';
+import TestResults from '@/components/TestResults';
 
 const TypingTest = () => {
   const {
