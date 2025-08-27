@@ -98,7 +98,7 @@ const TypingTest = () => {
           </div>
 
           {/* Action Buttons */}
-          <div className="flex justify-center space-x-4 blur-content">
+          <div className="flex justify-center space-x-4">
             <button
               onClick={startNewTest}
               className="minimal-button"
@@ -106,7 +106,7 @@ const TypingTest = () => {
             >
               ↻ restart test
             </button>
-            <button className="minimal-button">
+            <button className="minimal-button blur-content">
               ⚙ settings
             </button>
           </div>

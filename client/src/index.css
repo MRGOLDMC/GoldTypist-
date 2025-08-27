@@ -188,12 +188,12 @@
 
 /* Focus blur effect */
 .typing-focus .blur-content {
-  filter: blur(3px);
-  transition: filter 0.3s ease;
+  opacity: 1;
+  transition: opacity 0.3s ease;
 }
 
 .typing-focus.active .blur-content {
-  filter: none;
+  opacity: 0;
 }
 
 /* Minimal button styling */
