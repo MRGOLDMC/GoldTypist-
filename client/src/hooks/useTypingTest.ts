@@ -91,20 +91,22 @@ export const useTypingTest = () => {
   }, [isTestActive, calculateStats]);
 
   const getCharacterStatus = useCallback((wordIndex: number, charIndex: number) => {
-    const wordStart = words.slice(0, wordIndex).reduce((acc, word) => acc + word.length + 1, 0);
+    // Calculate the absolute character index in the full words array
+    const allWords = wordsRef.current;
+    const wordStart = allWords.slice(0, wordIndex).reduce((acc, word) => acc + word.length + 1, 0);
     const absoluteCharIndex = wordStart + charIndex;
     
     if (absoluteCharIndex >= userInput.length) {
       return 'pending';
     }
     
-    const expectedChar = wordIndex < words.length && charIndex < words[wordIndex].length 
-      ? words[wordIndex][charIndex] 
+    const expectedChar = wordIndex < allWords.length && charIndex < allWords[wordIndex].length 
+      ? allWords[wordIndex][charIndex] 
       : ' ';
     const typedChar = userInput[absoluteCharIndex];
     
     return expectedChar === typedChar ? 'correct' : 'incorrect';
-  }, [words, userInput]);
+  }, [userInput]);
 
   const handleKeyPress = useCallback((key: string) => {
     if (isTestComplete) return;
@@ -177,9 +179,21 @@ export const useTypingTest = () => {
     }
   }, [userInput, words, isTestActive, isTestComplete, completeTest]);
 
-  // Get visible words (3 rows worth)
+  // Get visible words (3 lines of 14 words each = 42 words total)
   const getVisibleWords = useCallback(() => {
-    return words.slice(Math.max(0, currentWordIndex - 10), currentWordIndex + 40);
+    const wordsPerLine = 14;
+    const totalLines = 3;
+    const totalVisibleWords = wordsPerLine * totalLines; // 42 words
+    
+    // Calculate which line we're currently on
+    const currentLine = Math.floor(currentWordIndex / wordsPerLine);
+    
+    // Start from the beginning of the current line if we're on line 0 or 1
+    // If we're on line 2 or beyond, start from (currentLine - 1) so line 2 becomes line 1
+    const startLine = Math.max(0, currentLine - 1);
+    const startWordIndex = startLine * wordsPerLine;
+    
+    return words.slice(startWordIndex, startWordIndex + totalVisibleWords);
   }, [words, currentWordIndex]);
 
   const progress = words.length > 0 ? Math.min((currentWordIndex / 50) * 100, 100) : 0;
@@ -192,10 +206,19 @@ export const useTypingTest = () => {
     setIncludeNumbers(prev => !prev);
   }, []);
 
+  // Calculate the visible word index relative to the displayed words
+  const getVisibleWordIndex = useCallback(() => {
+    const wordsPerLine = 14;
+    const currentLine = Math.floor(currentWordIndex / wordsPerLine);
+    const startLine = Math.max(0, currentLine - 1);
+    const startWordIndex = startLine * wordsPerLine;
+    return currentWordIndex - startWordIndex;
+  }, [currentWordIndex]);
+
   return {
     words: getVisibleWords(),
     allWords: words,
-    currentWordIndex,
+    currentWordIndex: getVisibleWordIndex(),
     currentCharIndex,
     userInput,
     isTestActive,

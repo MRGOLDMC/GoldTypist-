@@ -192,6 +192,15 @@
   padding: 0.125rem 0;
 }
 
+.typing-lines-container {
+  min-height: 6.75rem; /* 3 lines * 2.25rem line height */
+}
+
+.typing-line {
+  height: 2.25rem;
+  overflow: hidden;
+}
+
 /* Focus blur effect */
 .typing-focus .blur-content {
   opacity: 1;

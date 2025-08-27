@@ -130,30 +130,43 @@ const TypingTest = () => {
           {/* Typing Text */}
           <div className="mb-8">
             <div 
-              className="typing-container text-center max-w-3xl mx-auto text-2xl font-mono leading-relaxed"
+              className="typing-container text-center max-w-4xl mx-auto text-2xl font-mono leading-relaxed"
               data-testid="typing-text"
             >
-              <div className="flex flex-wrap gap-x-3 gap-y-2 justify-start text-left">
-                {words.map((word, wordIndex) => (
-                  <div key={wordIndex} className="flex relative">
-                    {word.split('').map((char, charIndex) => {
-                      const status = getCharacterStatus(wordIndex, charIndex);
-                      const isCurrentChar = wordIndex === currentWordIndex && charIndex === currentCharIndex;
-                      return (
-                        <span
-                          key={charIndex}
-                          className={`typing-char ${status} ${isCurrentChar ? 'relative' : ''}`}
-                          data-testid={`char-${wordIndex}-${charIndex}`}
-                        >
-                          {char}
-                          {isCurrentChar && (
-                            <span className="absolute -top-0.5 -bottom-0.5 left-0 w-0.5 bg-primary animate-pulse" />
-                          )}
-                        </span>
-                      );
-                    })}
-                  </div>
-                ))}
+              <div className="typing-lines-container">
+                {[0, 1, 2].map(lineIndex => {
+                  const wordsPerLine = 14;
+                  const lineStartIndex = lineIndex * wordsPerLine;
+                  const lineWords = words.slice(lineStartIndex, lineStartIndex + wordsPerLine);
+                  
+                  return (
+                    <div key={lineIndex} className="typing-line flex flex-wrap gap-x-3 mb-4 justify-start">
+                      {lineWords.map((word, wordIndexInLine) => {
+                        const absoluteWordIndex = lineStartIndex + wordIndexInLine;
+                        return (
+                          <div key={absoluteWordIndex} className="flex relative">
+                            {word.split('').map((char, charIndex) => {
+                              const status = getCharacterStatus(absoluteWordIndex, charIndex);
+                              const isCurrentChar = absoluteWordIndex === currentWordIndex && charIndex === currentCharIndex;
+                              return (
+                                <span
+                                  key={charIndex}
+                                  className={`typing-char ${status} ${isCurrentChar ? 'relative' : ''}`}
+                                  data-testid={`char-${absoluteWordIndex}-${charIndex}`}
+                                >
+                                  {char}
+                                  {isCurrentChar && (
+                                    <span className="absolute -top-0.5 -bottom-0.5 left-0 w-0.5 bg-primary animate-pulse" />
+                                  )}
+                                </span>
+                              );
+                            })}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
