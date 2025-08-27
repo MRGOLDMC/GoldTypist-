@@ -28,7 +28,7 @@ export const useTypingTest = () => {
 
   // Initialize with random words
   useEffect(() => {
-    const newWords = getRandomWords(currentMode, 500);
+    const newWords = getRandomWords(currentMode, 500, includePunctuation, includeNumbers);
     setWords(newWords);
     wordsRef.current = newWords;
     setCurrentWordIndex(0);
@@ -59,7 +59,7 @@ export const useTypingTest = () => {
   }, []);
 
   const startNewTest = useCallback(() => {
-    const newWords = getRandomWords(currentMode, 500);
+    const newWords = getRandomWords(currentMode, 500, includePunctuation, includeNumbers);
     setWords(newWords);
     wordsRef.current = newWords;
     setCurrentWordIndex(0);
@@ -71,7 +71,7 @@ export const useTypingTest = () => {
     startTimeRef.current = null;
     correctCharsRef.current = 0;
     totalCharsRef.current = 0;
-  }, [currentMode]);
+  }, [currentMode, includePunctuation, includeNumbers]);
 
   const changeMode = useCallback((mode: WordMode) => {
     setCurrentMode(mode);

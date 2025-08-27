@@ -175,7 +175,10 @@ const sentenceCollections = {
   css: cssSentences
 };
 
-export const getRandomWords = (mode: WordMode = 'english', count: number = 200): string[] => {
+const punctuationMarks = ['.', ',', '!', '?', ';', ':', '"', "'", '(', ')', '-'];
+const numbers = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+
+export const getRandomWords = (mode: WordMode = 'english', count: number = 200, includePunctuation: boolean = false, includeNumbers: boolean = false): string[] => {
   // For code modes, use sentences instead of random words
   if (mode !== 'english') {
     const sentences = sentenceCollections[mode];
@@ -191,12 +194,26 @@ export const getRandomWords = (mode: WordMode = 'english', count: number = 200):
     return result.slice(0, count);
   }
   
-  // For English mode, use random words as before
+  // For English mode, use random words
   const words = wordCollections[mode];
   const result: string[] = [];
   
   for (let i = 0; i < count; i++) {
-    result.push(words[Math.floor(Math.random() * words.length)]);
+    let word = words[Math.floor(Math.random() * words.length)];
+    
+    // Add punctuation randomly (about 15% chance)
+    if (includePunctuation && Math.random() < 0.15) {
+      const punctuation = punctuationMarks[Math.floor(Math.random() * punctuationMarks.length)];
+      word = word + punctuation;
+    }
+    
+    // Add numbers randomly (about 10% chance)
+    if (includeNumbers && Math.random() < 0.10) {
+      const number = numbers[Math.floor(Math.random() * numbers.length)];
+      word = Math.random() < 0.5 ? number + word : word + number;
+    }
+    
+    result.push(word);
   }
   
   return result;
