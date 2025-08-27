@@ -1,0 +1,410 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold Typist - Typing Speed Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    border: "var(--border)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    sans: ["Inter", "system-ui", "sans-serif"],
+                    mono: ["JetBrains Mono", "Courier New", "monospace"],
+                }
+            },
+        }
+    };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --background: hsl(0 0% 4%);
+            --foreground: hsl(0 0% 96%);
+            --card: hsl(0 0% 8%);
+            --card-foreground: hsl(0 0% 96%);
+            --primary: hsl(43 96% 56%);
+            --primary-foreground: hsl(0 0% 9%);
+            --secondary: hsl(0 0% 12%);
+            --secondary-foreground: hsl(0 0% 96%);
+            --muted: hsl(0 0% 14%);
+            --muted-foreground: hsl(0 0% 63%);
+            --accent: hsl(38 92% 50%);
+            --accent-foreground: hsl(0 0% 9%);
+            --destructive: hsl(0 84% 60%);
+            --destructive-foreground: hsl(0 0% 98%);
+            --border: hsl(0 0% 15%);
+            --ring: hsl(43 96% 56%);
+            --radius: 0.75rem;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: linear-gradient(135deg, hsl(0 0% 4%) 0%, hsl(0 0% 6%) 100%);
+            min-height: 100vh;
+        }
+
+        .typing-char {
+            transition: all 0.15s ease;
+            position: relative;
+        }
+
+        .typing-char.correct {
+            color: hsl(142 76% 36%);
+            background-color: hsla(142 76% 36% / 0.1);
+        }
+
+        .typing-char.incorrect {
+            color: hsl(0 84% 60%);
+            background-color: hsla(0 84% 60% / 0.1);
+        }
+
+        .typing-char.current {
+            background: linear-gradient(90deg, hsl(43 96% 56%), hsl(38 92% 50%));
+            color: hsl(0 0% 9%);
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .stats-card {
+            background: linear-gradient(135deg, hsl(0 0% 8%) 0%, hsl(0 0% 10%) 100%);
+            border: 1px solid hsl(0 0% 15%);
+            backdrop-filter: blur(10px);
+        }
+
+        .gold-button {
+            background: linear-gradient(135deg, hsl(43 96% 56%) 0%, hsl(38 92% 50%) 100%);
+            transition: all 0.2s ease;
+        }
+
+        .gold-button:hover {
+            background: linear-gradient(135deg, hsl(43 96% 60%) 0%, hsl(38 92% 54%) 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 25px hsla(43 96% 56% / 0.3);
+        }
+
+        .typing-text {
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            line-height: 1.8;
+            letter-spacing: 0.05em;
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground">
+    <!-- @COMPONENT: App [main application container] -->
+    <div class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <!-- @COMPONENT: Header [application title and branding] -->
+        <header class="border-b border-border bg-card/50 backdrop-blur-sm">
+            <div class="container mx-auto px-4 py-6">
+                <div class="flex items-center justify-center">
+                    <h1 class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                        Gold Typist
+                    </h1>
+                </div>
+            </div>
+        </header>
+        <!-- @END_COMPONENT: Header -->
+
+        <!-- Main Content -->
+        <main class="flex-1 container mx-auto px-4 py-8 md:py-12">
+            <div class="max-w-4xl mx-auto space-y-8">
+                
+                <!-- Current Status & Instructions -->
+                <!-- @COMPONENT: StatusBar [shows current test status and instructions] -->
+                <div class="text-center space-y-4">
+                    <div class="flex items-center justify-center space-x-4 text-muted-foreground">
+                        <span class="flex items-center space-x-2">
+                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                            <span class="text-sm">Correct</span>
+                        </span>
+                        <span class="flex items-center space-x-2">
+                            <div class="w-3 h-3 bg-destructive rounded-full"></div>
+                            <span class="text-sm">Incorrect</span>
+                        </span>
+                        <span class="flex items-center space-x-2">
+                            <div class="w-3 h-3 bg-primary rounded-full"></div>
+                            <span class="text-sm">Current</span>
+                        </span>
+                    </div>
+                    <p class="text-muted-foreground">
+                        Type the sentence below. Press Enter when finished or complete naturally.
+                    </p>
+                </div>
+                <!-- @END_COMPONENT: StatusBar -->
+
+                <!-- Typing Area -->
+                <!-- @COMPONENT: TypingArea [main typing interface with sentence display] -->
+                <div class="stats-card rounded-lg p-8 md:p-12">
+                    <div class="space-y-6">
+                        <!-- Sentence Display -->
+                        <div class="bg-secondary/50 rounded-lg p-6 md:p-8 border border-border">
+                            <!-- @FUNCTIONALITY: This area should render each character separately for real-time feedback -->
+                            <div class="typing-text text-lg md:text-xl leading-relaxed" data-implementation="Render sentence characters individually for real-time styling">
+                                <span class="typing-char correct" data-mock="true">T</span>
+                                <span class="typing-char correct" data-mock="true">h</span>
+                                <span class="typing-char correct" data-mock="true">e</span>
+                                <span class="typing-char correct" data-mock="true"> </span>
+                                <span class="typing-char incorrect" data-mock="true">q</span>
+                                <span class="typing-char current" data-mock="true">u</span>
+                                <span class="typing-char" data-mock="true">i</span>
+                                <span class="typing-char" data-mock="true">c</span>
+                                <span class="typing-char" data-mock="true">k</span>
+                                <span class="typing-char" data-mock="true"> </span>
+                                <span class="typing-char" data-mock="true">b</span>
+                                <span class="typing-char" data-mock="true">r</span>
+                                <span class="typing-char" data-mock="true">o</span>
+                                <span class="typing-char" data-mock="true">w</span>
+                                <span class="typing-char" data-mock="true">n</span>
+                                <span class="typing-char" data-mock="true"> </span>
+                                <span class="typing-char" data-mock="true">f</span>
+                                <span class="typing-char" data-mock="true">o</span>
+                                <span class="typing-char" data-mock="true">x</span>
+                                <span class="typing-char" data-mock="true"> </span>
+                                <span class="typing-char" data-mock="true">j</span>
+                                <span class="typing-char" data-mock="true">u</span>
+                                <span class="typing-char" data-mock="true">m</span>
+                                <span class="typing-char" data-mock="true">p</span>
+                                <span class="typing-char" data-mock="true">s</span>
+                                <span class="typing-char" data-mock="true"> </span>
+                                <span class="typing-char" data-mock="true">o</span>
+                                <span class="typing-char" data-mock="true">v</span>
+                                <span class="typing-char" data-mock="true">e</span>
+                                <span class="typing-char" data-mock="true">r</span>
+                                <span class="typing-char" data-mock="true"> </span>
+                                <span class="typing-char" data-mock="true">t</span>
+                                <span class="typing-char" data-mock="true">h</span>
+                                <span class="typing-char" data-mock="true">e</span>
+                                <span class="typing-char" data-mock="true"> </span>
+                                <span class="typing-char" data-mock="true">l</span>
+                                <span class="typing-char" data-mock="true">a</span>
+                                <span class="typing-char" data-mock="true">z</span>
+                                <span class="typing-char" data-mock="true">y</span>
+                                <span class="typing-char" data-mock="true"> </span>
+                                <span class="typing-char" data-mock="true">d</span>
+                                <span class="typing-char" data-mock="true">o</span>
+                                <span class="typing-char" data-mock="true">g</span>
+                                <span class="typing-char" data-mock="true">.</span>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="w-full bg-secondary rounded-full h-2 overflow-hidden">
+                            <div class="bg-gradient-to-r from-primary to-accent h-full rounded-full transition-all duration-300 ease-out" 
+                                 style="width: 15%" data-bind="progress" data-mock="true"></div>
+                        </div>
+
+                        <!-- Real-time Stats -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                            <div class="bg-secondary/30 rounded-lg p-4 border border-border/50">
+                                <div class="text-2xl md:text-3xl font-bold text-primary" data-bind="currentWPM" data-mock="true">45</div>
+                                <div class="text-sm text-muted-foreground">WPM</div>
+                            </div>
+                            <div class="bg-secondary/30 rounded-lg p-4 border border-border/50">
+                                <div class="text-2xl md:text-3xl font-bold text-green-500" data-bind="accuracy" data-mock="true">92</div>
+                                <div class="text-sm text-muted-foreground">Accuracy %</div>
+                            </div>
+                            <div class="bg-secondary/30 rounded-lg p-4 border border-border/50">
+                                <div class="text-2xl md:text-3xl font-bold text-accent" data-bind="timeElapsed" data-mock="true">12</div>
+                                <div class="text-sm text-muted-foreground">Seconds</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: TypingArea -->
+
+                <!-- Results Panel (shown after completion) -->
+                <!-- @COMPONENT: ResultsPanel [displays final test results and restart option] -->
+                <div class="stats-card rounded-lg p-6 md:p-8 hidden" data-implementation="Show when test is completed" data-state="visible: testCompleted">
+                    <div class="text-center space-y-6">
+                        <h2 class="text-2xl md:text-3xl font-bold text-primary">Test Complete!</h2>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="space-y-2">
+                                <div class="text-3xl md:text-4xl font-bold text-primary" data-bind="finalWPM" data-mock="true">68</div>
+                                <div class="text-muted-foreground">Words Per Minute</div>
+                                <div class="text-sm text-muted-foreground">Target: 40+ WPM</div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="text-3xl md:text-4xl font-bold text-green-500" data-bind="finalAccuracy" data-mock="true">94.2</div>
+                                <div class="text-muted-foreground">Accuracy</div>
+                                <div class="text-sm text-muted-foreground">Target: 95%+</div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="text-3xl md:text-4xl font-bold text-accent" data-bind="finalTime" data-mock="true">38.5</div>
+                                <div class="text-muted-foreground">Total Time (s)</div>
+                                <div class="text-sm text-muted-foreground" data-bind="finalCharCount" data-mock="true">43 characters</div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4">
+                            <button class="gold-button text-primary-foreground px-8 py-3 rounded-lg font-semibold text-lg" 
+                                    data-event="click:restartTest" data-implementation="Generate new sentence and reset state">
+                                Try Another Sentence
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: ResultsPanel -->
+
+                <!-- Control Buttons -->
+                <!-- @COMPONENT: ControlButtons [restart and settings buttons] -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <button class="gold-button text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all" 
+                            data-event="click:restartTest" data-implementation="Reset current test with new sentence">
+                        New Sentence
+                    </button>
+                    <button class="bg-secondary hover:bg-secondary/80 text-secondary-foreground px-6 py-3 rounded-lg font-semibold border border-border hover:border-primary/50 transition-all" 
+                            data-event="click:toggleSettings" data-implementation="Show/hide settings panel">
+                        Settings
+                    </button>
+                </div>
+                <!-- @END_COMPONENT: ControlButtons -->
+
+                <!-- Settings Panel (collapsible) -->
+                <!-- @COMPONENT: SettingsPanel [configuration options for typing tests] -->
+                <div class="stats-card rounded-lg p-6 hidden" data-state="visible: showSettings" data-implementation="Toggle visibility based on settings state">
+                    <h3 class="text-xl font-semibold text-primary mb-4">Settings</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-3">
+                            <label class="block text-sm font-medium text-foreground">Sentence Type</label>
+                            <select class="w-full bg-secondary border border-border rounded-lg px-3 py-2 text-foreground focus:ring-2 focus:ring-primary focus:border-transparent" 
+                                    data-bind="sentenceType" data-implementation="Filter sentence pool based on selection">
+                                <option value="mixed">Mixed (Default)</option>
+                                <option value="simple">Simple Words</option>
+                                <option value="complex">Complex Words</option>
+                                <option value="programming">Programming</option>
+                            </select>
+                        </div>
+                        <div class="space-y-3">
+                            <label class="block text-sm font-medium text-foreground">Sound Effects</label>
+                            <div class="flex items-center space-x-3">
+                                <input type="checkbox" id="soundEnabled" class="w-4 h-4 text-primary bg-secondary border-border rounded focus:ring-primary focus:ring-2" 
+                                       data-bind="soundEnabled" data-implementation="Toggle typing sound effects" checked>
+                                <label for="soundEnabled" class="text-foreground">Enable typing sounds</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: SettingsPanel -->
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <!-- @COMPONENT: Footer [application footer with additional info] -->
+        <footer class="border-t border-border bg-card/30 backdrop-blur-sm">
+            <div class="container mx-auto px-4 py-6">
+                <div class="text-center text-muted-foreground">
+                    <p class="text-sm">Practice typing to improve your speed and accuracy. Built with React and modern web technologies.</p>
+                    <div class="flex justify-center space-x-6 mt-3 text-xs">
+                        <span>• Average WPM: 40</span>
+                        <span>• Good WPM: 60+</span>
+                        <span>• Excellent WPM: 80+</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- @END_COMPONENT: Footer -->
+    </div>
+    <!-- @END_COMPONENT: App -->
+
+    <script>
+        // TODO: Implement React component state management and typing logic
+        // TODO: Add keyboard event listeners for typing functionality
+        // TODO: Implement WPM and accuracy calculations
+        // TODO: Add sentence generation and character-by-character feedback
+        // TODO: Implement timer functionality and test completion handling
+        
+        (function() {
+            // Mock interactive demo functionality
+            let mockProgress = 15;
+            let mockWPM = 45;
+            let mockAccuracy = 92;
+            let mockTime = 12;
+
+            // Simulate typing progress (demo only)
+            function simulateTyping() {
+                const progressBar = document.querySelector('[data-bind="progress"]');
+                const wpmDisplay = document.querySelector('[data-bind="currentWPM"]');
+                const accuracyDisplay = document.querySelector('[data-bind="accuracy"]');
+                const timeDisplay = document.querySelector('[data-bind="timeElapsed"]');
+
+                if (progressBar && mockProgress < 100) {
+                    mockProgress += Math.random() * 2;
+                    mockWPM += Math.random() * 4 - 2;
+                    mockTime += 0.5;
+                    
+                    progressBar.style.width = Math.min(mockProgress, 100) + '%';
+                    wpmDisplay.textContent = Math.max(0, Math.round(mockWPM));
+                    timeDisplay.textContent = Math.round(mockTime);
+                    
+                    if (mockProgress < 100) {
+                        setTimeout(simulateTyping, 1000);
+                    }
+                }
+            }
+
+            // Start demo simulation after a short delay
+            setTimeout(simulateTyping, 2000);
+
+            // Add button click handlers for demo
+            document.addEventListener('click', function(e) {
+                if (e.target.matches('[data-event*="click:restartTest"]')) {
+                    console.log('Restart test clicked - would reset typing test state');
+                    // Reset mock values
+                    mockProgress = 0;
+                    mockWPM = 0;
+                    mockTime = 0;
+                    setTimeout(simulateTyping, 1000);
+                }
+                
+                if (e.target.matches('[data-event*="click:toggleSettings"]')) {
+                    const settingsPanel = document.querySelector('[data-state*="showSettings"]');
+                    if (settingsPanel) {
+                        settingsPanel.classList.toggle('hidden');
+                    }
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

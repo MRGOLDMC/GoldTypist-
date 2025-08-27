@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold Typist - Premium Typing Speed Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                }
+            }
+        }
+    };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --background: hsl(0 0% 0%);
+            --foreground: hsl(0 0% 98%);
+            --card: hsl(0 0% 4%);
+            --card-foreground: hsl(0 0% 98%);
+            --primary: hsl(51 100% 50%);
+            --primary-foreground: hsl(0 0% 0%);
+            --secondary: hsl(45 29% 54%);
+            --secondary-foreground: hsl(0 0% 0%);
+            --muted: hsl(0 0% 15%);
+            --muted-foreground: hsl(0 0% 64%);
+            --accent: hsl(51 100% 50%);
+            --accent-foreground: hsl(0 0% 0%);
+            --border: hsl(0 0% 15%);
+            --input: hsl(0 0% 8%);
+            --ring: hsl(51 100% 50%);
+            --radius: 0.75rem;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--background);
+            color: var(--foreground);
+        }
+        
+        .typing-text {
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            letter-spacing: 0.02em;
+            line-height: 1.8;
+        }
+        
+        .correct-char {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: #10B981;
+            border-radius: 2px;
+        }
+        
+        .incorrect-char {
+            background-color: rgba(239, 68, 68, 0.2);
+            color: #EF4444;
+            border-radius: 2px;
+        }
+        
+        .current-char {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+            animation: pulse 1s infinite;
+            border-radius: 2px;
+        }
+        
+        .gold-gradient {
+            background: linear-gradient(135deg, #FFD700 0%, #B8860B 100%);
+        }
+        
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-background">
+    <!-- @COMPONENT: Header -->
+    <header class="py-8 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-3">
+                <span class="text-primary">Gold</span> 
+                <span class="text-foreground">Typist</span>
+            </h1>
+            <p class="text-muted-foreground text-lg">Premium Typing Speed Assessment</p>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <!-- @COMPONENT: MainApp -->
+    <main class="px-4 pb-12">
+        <div class="max-w-4xl mx-auto space-y-8">
+            
+            <!-- @COMPONENT: TypingArea -->
+            <div class="bg-card border border-border rounded-lg p-8 glass-effect">
+                <!-- @COMPONENT: SentenceDisplay -->
+                <div class="mb-8">
+                    <div class="text-center mb-4">
+                        <span class="text-sm text-muted-foreground">Type the following text:</span>
+                    </div>
+                    <div class="bg-input p-6 rounded-lg border border-border">
+                        <p class="text-xl md:text-2xl typing-text leading-relaxed" data-bind="currentSentence">
+                            <span data-mock="true">The quick brown fox jumps over the lazy dog while the sun shines brightly in the clear blue sky.</span>
+                        </p>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: SentenceDisplay -->
+                
+                <!-- @COMPONENT: TypingInput -->
+                <div class="mb-8">
+                    <div class="relative">
+                        <textarea 
+                            class="w-full h-32 p-4 bg-input border border-border rounded-lg text-xl typing-text resize-none focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200"
+                            placeholder="Start typing here..."
+                            data-event="input:handleTyping"
+                            data-implementation="Real-time character comparison and visual feedback"
+                        ></textarea>
+                        <div class="absolute bottom-2 right-2 text-xs text-muted-foreground">
+                            Press Enter to finish
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: TypingInput -->
+                
+                <!-- @COMPONENT: TestControls -->
+                <div class="text-center">
+                    <button 
+                        class="px-8 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-secondary transition-colors duration-200 shadow-lg hover:shadow-xl transform hover:scale-105"
+                        data-event="click:startNewTest"
+                    >
+                        New Test
+                    </button>
+                </div>
+                <!-- @END_COMPONENT: TestControls -->
+            </div>
+            <!-- @END_COMPONENT: TypingArea -->
+            
+            <!-- @COMPONENT: StatsSection -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 fade-in">
+                <!-- @COMPONENT: WPMCard -->
+                <div class="bg-card border border-border rounded-lg p-6 text-center glass-effect">
+                    <div class="text-3xl md:text-4xl font-bold text-primary mb-2" data-bind="wpm">
+                        <span data-mock="true">85</span>
+                    </div>
+                    <div class="text-muted-foreground text-sm uppercase tracking-wide">Words Per Minute</div>
+                    <div class="mt-2 text-xs text-muted-foreground">
+                        <span data-mock="true">Above Average</span>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: WPMCard -->
+                
+                <!-- @COMPONENT: AccuracyCard -->
+                <div class="bg-card border border-border rounded-lg p-6 text-center glass-effect">
+                    <div class="text-3xl md:text-4xl font-bold text-green-400 mb-2" data-bind="accuracy">
+                        <span data-mock="true">94%</span>
+                    </div>
+                    <div class="text-muted-foreground text-sm uppercase tracking-wide">Accuracy</div>
+                    <div class="mt-2 text-xs text-muted-foreground">
+                        <span data-mock="true">Excellent</span>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: AccuracyCard -->
+                
+                <!-- @COMPONENT: TimeCard -->
+                <div class="bg-card border border-border rounded-lg p-6 text-center glass-effect">
+                    <div class="text-3xl md:text-4xl font-bold text-blue-400 mb-2" data-bind="timeElapsed">
+                        <span data-mock="true">1:23</span>
+                    </div>
+                    <div class="text-muted-foreground text-sm uppercase tracking-wide">Time Elapsed</div>
+                    <div class="mt-2 text-xs text-muted-foreground">
+                        <span data-mock="true">Minutes:Seconds</span>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: TimeCard -->
+            </div>
+            <!-- @END_COMPONENT: StatsSection -->
+            
+            <!-- @COMPONENT: ProgressSection -->
+            <div class="bg-card border border-border rounded-lg p-6 glass-effect">
+                <h3 class="text-lg font-semibold text-foreground mb-4">Progress Breakdown</h3>
+                <div class="space-y-4">
+                    <!-- @COMPONENT: ProgressItem -->
+                    <div class="flex items-center justify-between">
+                        <span class="text-muted-foreground">Correct Characters</span>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-32 bg-muted rounded-full h-2">
+                                <div class="bg-green-400 h-2 rounded-full" style="width: 94%" data-bind="correctPercentage"></div>
+                            </div>
+                            <span class="text-sm text-green-400 font-medium" data-bind="correctCount">
+                                <span data-mock="true">142</span>
+                            </span>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: ProgressItem -->
+                    
+                    <!-- @COMPONENT: ProgressItem -->
+                    <div class="flex items-center justify-between">
+                        <span class="text-muted-foreground">Incorrect Characters</span>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-32 bg-muted rounded-full h-2">
+                                <div class="bg-red-400 h-2 rounded-full" style="width: 6%" data-bind="incorrectPercentage"></div>
+                            </div>
+                            <span class="text-sm text-red-400 font-medium" data-bind="incorrectCount">
+                                <span data-mock="true">9</span>
+                            </span>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: ProgressItem -->
+                    
+                    <!-- @COMPONENT: ProgressItem -->
+                    <div class="flex items-center justify-between">
+                        <span class="text-muted-foreground">Total Characters</span>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-32 bg-muted rounded-full h-2">
+                                <div class="bg-primary h-2 rounded-full" style="width: 100%"></div>
+                            </div>
+                            <span class="text-sm text-primary font-medium" data-bind="totalChars">
+                                <span data-mock="true">151</span>
+                            </span>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: ProgressItem -->
+                </div>
+            </div>
+            <!-- @END_COMPONENT: ProgressSection -->
+            
+            <!-- @COMPONENT: HistorySection -->
+            <div class="bg-card border border-border rounded-lg p-6 glass-effect">
+                <h3 class="text-lg font-semibold text-foreground mb-4">Recent Tests</h3>
+                <div class="space-y-3">
+                    <!-- @MAP: recentTests.map(test => ( -->
+                    <div class="flex items-center justify-between p-3 bg-input rounded-lg border border-border hover:border-primary/50 transition-colors">
+                        <div class="flex items-center space-x-4">
+                            <div class="text-sm text-muted-foreground">
+                                <span data-mock="true">2 min ago</span>
+                            </div>
+                            <div class="text-sm">
+                                <span data-mock="true">85 WPM</span>
+                            </div>
+                            <div class="text-sm text-green-400">
+                                <span data-mock="true">94% Accuracy</span>
+                            </div>
+                        </div>
+                        <div class="text-xs text-muted-foreground">
+                            <span data-mock="true">1:23</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between p-3 bg-input rounded-lg border border-border hover:border-primary/50 transition-colors">
+                        <div class="flex items-center space-x-4">
+                            <div class="text-sm text-muted-foreground">
+                                <span data-mock="true">5 min ago</span>
+                            </div>
+                            <div class="text-sm">
+                                <span data-mock="true">82 WPM</span>
+                            </div>
+                            <div class="text-sm text-green-400">
+                                <span data-mock="true">91% Accuracy</span>
+                            </div>
+                        </div>
+                        <div class="text-xs text-muted-foreground">
+                            <span data-mock="true">1:45</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between p-3 bg-input rounded-lg border border-border hover:border-primary/50 transition-colors">
+                        <div class="flex items-center space-x-4">
+                            <div class="text-sm text-muted-foreground">
+                                <span data-mock="true">12 min ago</span>
+                            </div>
+                            <div class="text-sm">
+                                <span data-mock="true">79 WPM</span>
+                            </div>
+                            <div class="text-sm text-yellow-400">
+                                <span data-mock="true">88% Accuracy</span>
+                            </div>
+                        </div>
+                        <div class="text-xs text-muted-foreground">
+                            <span data-mock="true">2:01</span>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+            <!-- @END_COMPONENT: HistorySection -->
+        </div>
+    </main>
+    <!-- @END_COMPONENT: MainApp -->
+    
+    <!-- @COMPONENT: Footer -->
+    <footer class="py-8 px-4 border-t border-border">
+        <div class="max-w-4xl mx-auto text-center">
+            <p class="text-muted-foreground text-sm">
+                Improve your typing skills with precision and style
+            </p>
+            <div class="mt-4 flex justify-center space-x-6 text-xs text-muted-foreground">
+                <span>Press <kbd class="px-1 py-0.5 bg-muted rounded text-xs">Ctrl+R</kbd> for new test</span>
+                <span>Press <kbd class="px-1 py-0.5 bg-muted rounded text-xs">Enter</kbd> to finish</span>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        // TODO: Implement React state management and typing logic
+        // TODO: Add real-time character comparison and visual feedback
+        // TODO: Implement WPM calculation based on standard 5-character word model
+        // TODO: Add accuracy calculation and error tracking
+        // TODO: Implement timer functionality and test completion detection
+        // TODO: Add sentence randomization from curated collection
+        // TODO: Implement test history storage and retrieval
+        // TODO: Add keyboard event handlers for Enter key and typing detection
+        
+        (() => {
+            // Mock data for demonstration
+            const mockStats = {
+                wpm: 85,
+                accuracy: 94,
+                timeElapsed: '1:23',
+                correctChars: 142,
+                incorrectChars: 9,
+                totalChars: 151
+            };
+            
+            // Mock sentences for typing practice
+            const practiceTexts = [
+                "The quick brown fox jumps over the lazy dog while the sun shines brightly in the clear blue sky.",
+                "Programming requires patience, precision, and persistent practice to achieve proficiency in complex algorithms.",
+                "Typography and design principles create harmonious visual experiences that engage and delight users.",
+                "Modern web development combines creativity with technical expertise to build responsive applications.",
+                "Artificial intelligence and machine learning are transforming how we interact with technology daily."
+            ];
+            
+            console.log('Gold Typist initialized with mock data');
+            console.log('Practice texts loaded:', practiceTexts.length);
+        })();
+    </script>
+</body>
+</html>

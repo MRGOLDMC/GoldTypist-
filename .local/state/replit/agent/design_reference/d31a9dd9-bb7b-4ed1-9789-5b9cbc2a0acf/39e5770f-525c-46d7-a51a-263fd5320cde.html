@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold Typist - Professional Typing Speed Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    success: {
+                        DEFAULT: "var(--success)",
+                        foreground: "var(--success-foreground)",
+                    },
+                    border: "var(--border)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    sans: ["Inter", "system-ui", "sans-serif"],
+                },
+                animation: {
+                    'pulse-cursor': 'pulse-cursor 1s ease-in-out infinite',
+                    'fade-in': 'fadeIn 0.3s ease-in-out',
+                }
+            },
+        }
+    };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --background: hsl(0 0% 4%);
+            --foreground: hsl(0 0% 98%);
+            --card: hsl(0 0% 6%);
+            --card-foreground: hsl(0 0% 98%);
+            --primary: hsl(51 100% 50%);
+            --primary-foreground: hsl(0 0% 4%);
+            --secondary: hsl(45 65% 35%);
+            --secondary-foreground: hsl(0 0% 98%);
+            --muted: hsl(0 0% 42%);
+            --muted-foreground: hsl(0 0% 63%);
+            --accent: hsl(54 100% 68%);
+            --accent-foreground: hsl(0 0% 4%);
+            --destructive: hsl(0 84% 60%);
+            --destructive-foreground: hsl(0 0% 98%);
+            --success: hsl(142 76% 36%);
+            --success-foreground: hsl(0 0% 98%);
+            --border: hsl(0 0% 15%);
+            --ring: hsl(51 100% 50%);
+            --radius: 0.5rem;
+        }
+
+        * {
+            border-color: var(--border);
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--foreground);
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+
+        .typing-char {
+            transition: all 0.1s ease;
+            position: relative;
+        }
+
+        .typing-char.correct {
+            color: var(--success);
+            background-color: hsla(142, 76%, 36%, 0.1);
+        }
+
+        .typing-char.incorrect {
+            color: var(--destructive);
+            background-color: hsla(0, 84%, 60%, 0.1);
+        }
+
+        .typing-char.current {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+            animation: pulse-cursor 1s ease-in-out infinite;
+        }
+
+        @keyframes pulse-cursor {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .gold-gradient {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hover-gold {
+            transition: all 0.3s ease;
+        }
+
+        .hover-gold:hover {
+            color: var(--primary);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-background text-foreground">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- @COMPONENT: Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 gold-gradient">Gold Typist</h1>
+            <p class="text-muted-foreground text-lg">Professional typing speed test</p>
+        </header>
+        <!-- @END_COMPONENT: Header -->
+
+        <!-- @COMPONENT: TypingTest -->
+        <main class="space-y-8">
+            <!-- Typing Area -->
+            <div class="bg-card rounded-lg border border-border p-8 md:p-12 shadow-2xl">
+                <div class="mb-8">
+                    <!-- @STATE: currentSentence:string, currentIndex:number, userInput:string -->
+                    <div class="text-2xl md:text-3xl leading-relaxed font-normal tracking-wide" 
+                         id="typing-text" 
+                         data-bind="sentence"
+                         data-implementation="Each character should be wrapped in a span for individual styling">
+                        <!-- @FUNCTIONALITY: This text display should implement character-by-character feedback -->
+                        <span class="typing-char current" data-mock="true">T</span><span class="typing-char" data-mock="true">h</span><span class="typing-char" data-mock="true">e</span><span class="typing-char" data-mock="true"> </span><span class="typing-char" data-mock="true">q</span><span class="typing-char" data-mock="true">u</span><span class="typing-char" data-mock="true">i</span><span class="typing-char" data-mock="true">c</span><span class="typing-char" data-mock="true">k</span><span class="typing-char" data-mock="true"> </span><span class="typing-char" data-mock="true">b</span><span class="typing-char" data-mock="true">r</span><span class="typing-char" data-mock="true">o</span><span class="typing-char" data-mock="true">w</span><span class="typing-char" data-mock="true">n</span><span class="typing-char" data-mock="true"> </span><span class="typing-char" data-mock="true">f</span><span class="typing-char" data-mock="true">o</span><span class="typing-char" data-mock="true">x</span><span class="typing-char" data-mock="true"> </span><span class="typing-char" data-mock="true">j</span><span class="typing-char" data-mock="true">u</span><span class="typing-char" data-mock="true">m</span><span class="typing-char" data-mock="true">p</span><span class="typing-char" data-mock="true">s</span><span class="typing-char" data-mock="true"> </span><span class="typing-char" data-mock="true">o</span><span class="typing-char" data-mock="true">v</span><span class="typing-char" data-mock="true">e</span><span class="typing-char" data-mock="true">r</span><span class="typing-char" data-mock="true"> </span><span class="typing-char" data-mock="true">t</span><span class="typing-char" data-mock="true">h</span><span class="typing-char" data-mock="true">e</span><span class="typing-char" data-mock="true"> </span><span class="typing-char" data-mock="true">l</span><span class="typing-char" data-mock="true">a</span><span class="typing-char" data-mock="true">z</span><span class="typing-char" data-mock="true">y</span><span class="typing-char" data-mock="true"> </span><span class="typing-char" data-mock="true">d</span><span class="typing-char" data-mock="true">o</span><span class="typing-char" data-mock="true">g</span><span class="typing-char" data-mock="true">.</span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="mb-6">
+                    <!-- @STATE: progress:number = 0 -->
+                    <div class="bg-muted rounded-full h-2 overflow-hidden">
+                        <div class="bg-primary h-full transition-all duration-300" 
+                             style="width: 12%;" 
+                             data-bind="progress"
+                             data-implementation="Width should update based on typing progress"></div>
+                    </div>
+                    <div class="flex justify-between mt-2 text-sm text-muted-foreground">
+                        <span data-bind="currentIndex">5</span>
+                        <span data-bind="totalCharacters">42 characters</span>
+                    </div>
+                </div>
+
+                <!-- Instructions -->
+                <div class="text-center text-muted-foreground">
+                    <p class="mb-2">Start typing to begin the test</p>
+                    <p class="text-sm">Press Enter when finished or complete the entire sentence</p>
+                </div>
+            </div>
+
+            <!-- Results Section (Hidden by default, shown after completion) -->
+            <!-- @STATE: showResults:boolean = false, wpm:number, accuracy:number, timeTaken:number -->
+            <div class="fade-in space-y-6" data-mock="true" data-implementation="Show/hide based on test completion">
+                <div class="text-center">
+                    <h2 class="text-2xl font-semibold mb-2 text-primary">Test Results</h2>
+                    <p class="text-muted-foreground">Great job! Here are your typing statistics</p>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- WPM Card -->
+                    <div class="bg-card rounded-lg border border-border p-6 text-center hover:border-primary/50 transition-colors">
+                        <div class="text-3xl font-bold text-primary mb-2" data-bind="wpm" data-mock="true">72</div>
+                        <div class="text-muted-foreground">Words Per Minute</div>
+                        <div class="text-sm text-muted-foreground mt-1">Above average!</div>
+                    </div>
+
+                    <!-- Accuracy Card -->
+                    <div class="bg-card rounded-lg border border-border p-6 text-center hover:border-success/50 transition-colors">
+                        <div class="text-3xl font-bold text-success mb-2" data-bind="accuracy" data-mock="true">96%</div>
+                        <div class="text-muted-foreground">Accuracy</div>
+                        <div class="text-sm text-muted-foreground mt-1">Excellent!</div>
+                    </div>
+
+                    <!-- Time Card -->
+                    <div class="bg-card rounded-lg border border-border p-6 text-center hover:border-accent/50 transition-colors">
+                        <div class="text-3xl font-bold text-accent mb-2" data-bind="timeTaken" data-mock="true">35.2s</div>
+                        <div class="text-muted-foreground">Time Taken</div>
+                        <div class="text-sm text-muted-foreground mt-1">Steady pace</div>
+                    </div>
+                </div>
+
+                <!-- Performance Chart Placeholder -->
+                <div class="bg-card rounded-lg border border-border p-6">
+                    <h3 class="text-lg font-semibold mb-4 text-center">Typing Performance</h3>
+                    <div class="h-32 bg-muted/20 rounded flex items-center justify-center text-muted-foreground">
+                        <!-- @FUNCTIONALITY: Implement performance chart showing typing speed over time -->
+                        <p data-implementation="Chart showing WPM progression during the test">Performance chart will be displayed here</p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="bg-primary text-primary-foreground px-8 py-3 rounded-lg font-medium hover:bg-primary/90 transition-colors hover-gold"
+                            data-event="click:startNewTest" 
+                            data-implementation="Generate new random sentence and reset all states">
+                        Try Again
+                    </button>
+                    <button class="bg-secondary text-secondary-foreground px-8 py-3 rounded-lg font-medium hover:bg-secondary/90 transition-colors hover-gold"
+                            data-event="click:shareResults"
+                            data-implementation="Share results functionality">
+                        Share Results
+                    </button>
+                </div>
+            </div>
+        </main>
+        <!-- @END_COMPONENT: TypingTest -->
+
+        <!-- @COMPONENT: Footer -->
+        <footer class="mt-16 text-center text-muted-foreground">
+            <div class="space-y-4">
+                <div class="flex justify-center space-x-8 text-sm">
+                    <a href="#" class="hover-gold" data-implementation="Navigate to about page">About</a>
+                    <a href="#" class="hover-gold" data-implementation="Navigate to leaderboard page">Leaderboard</a>
+                    <a href="#" class="hover-gold" data-implementation="Navigate to settings page">Settings</a>
+                </div>
+                <p class="text-xs">© 2024 Gold Typist. Enhance your typing skills with precision.</p>
+            </div>
+        </footer>
+        <!-- @END_COMPONENT: Footer -->
+    </div>
+
+    <script>
+        (function() {
+            // @FUNCTIONALITY: Typing test core functionality
+            const sentences = [
+                "The quick brown fox jumps over the lazy dog.",
+                "Pack my box with five dozen liquor jugs.",
+                "How vexingly quick daft zebras jump!",
+                "Waltz, bad nymph, for quick jigs vex.",
+                "Sphinx of black quartz, judge my vow.",
+                "The five boxing wizards jump quickly.",
+                "Jackdaws love my big sphinx of quartz.",
+                "Mr. Jock, TV quiz PhD., bags few lynx."
+            ];
+
+            let currentSentence = '';
+            let currentIndex = 0;
+            let startTime = null;
+            let endTime = null;
+            let isTestActive = false;
+            let correctChars = 0;
+            let totalChars = 0;
+
+            // TODO: Implement state management with React hooks
+            // TODO: Add keyboard event listeners for real-time typing
+            // TODO: Implement WPM calculation: (correct words / minutes)
+            // TODO: Implement accuracy calculation: (correct chars / total chars) * 100
+            // TODO: Add character-by-character feedback system
+            // TODO: Implement cursor positioning and movement
+            // TODO: Add test completion logic (Enter key or sentence completion)
+            // TODO: Add restart functionality with new random sentences
+            // TODO: Implement responsive typing interface
+            // TODO: Add smooth animations and transitions
+
+            console.log('Gold Typist initialized - Ready for React implementation');
+        })();
+    </script>
+</body>
+</html>
