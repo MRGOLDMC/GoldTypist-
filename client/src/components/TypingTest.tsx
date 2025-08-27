@@ -43,7 +43,7 @@ const TypingTest = () => {
       <TestResults 
         stats={stats} 
         onStartNew={startNewTest}
-        sentence={sentence}
+        sentence={allWords.slice(0, 20).join(' ')}
       />
     );
   }
