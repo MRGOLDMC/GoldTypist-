@@ -10,9 +10,11 @@ const TypingTest = () => {
     isTestComplete,
     stats,
     progress,
+    currentMode,
     getCharacterStatus,
     handleKeyPress,
-    startNewTest
+    startNewTest,
+    changeMode
   } = useTypingTest();
 
   useEffect(() => {
@@ -52,27 +54,57 @@ const TypingTest = () => {
           goldtypist
         </h1>
         <div className="flex justify-center space-x-4 text-sm text-muted-foreground">
-          <span className="hover-gold cursor-pointer">punctuation</span>
-          <span className="hover-gold cursor-pointer">numbers</span>
-          <span className="text-primary">time</span>
-          <span className="hover-gold cursor-pointer">words</span>
-          <span className="hover-gold cursor-pointer">quote</span>
-          <span className="hover-gold cursor-pointer">zen</span>
-          <span className="hover-gold cursor-pointer">custom</span>
+          <span className="text-primary cursor-pointer">words</span>
+          <span className="hover-gold cursor-pointer">search</span>
         </div>
       </header>
 
       {/* Main Typing Area */}
       <main className="flex flex-col items-center justify-center min-h-[60vh] px-4">
         <div className="max-w-4xl mx-auto text-center">
-          {/* Time/Mode selector */}
+          {/* Mode selector */}
           <div className="mb-8 blur-content">
-            <div className="flex justify-center space-x-4 text-muted-foreground mb-4">
-              <button className="hover-gold">15</button>
-              <button className="hover-gold">30</button>
-              <button className="text-primary border-b border-primary">60</button>
-              <button className="hover-gold">120</button>
-              <button className="hover-gold">custom</button>
+            <div className="flex justify-center space-x-6 text-muted-foreground mb-4">
+              <button 
+                className={currentMode === 'english' ? 'text-primary border-b border-primary' : 'hover-gold'}
+                onClick={() => changeMode('english')}
+              >
+                english
+              </button>
+              <button className="hover-gold">+ punctuation</button>
+              <button className="hover-gold">+ numbers</button>
+            </div>
+            <div className="flex justify-center space-x-4 text-sm text-muted-foreground">
+              <button 
+                className={currentMode === 'python' ? 'text-primary border-b border-primary' : 'hover-gold'}
+                onClick={() => changeMode('python')}
+              >
+                python
+              </button>
+              <button 
+                className={currentMode === 'html' ? 'text-primary border-b border-primary' : 'hover-gold'}
+                onClick={() => changeMode('html')}
+              >
+                html
+              </button>
+              <button 
+                className={currentMode === 'react' ? 'text-primary border-b border-primary' : 'hover-gold'}
+                onClick={() => changeMode('react')}
+              >
+                react js
+              </button>
+              <button 
+                className={currentMode === 'javascript' ? 'text-primary border-b border-primary' : 'hover-gold'}
+                onClick={() => changeMode('javascript')}
+              >
+                javascript
+              </button>
+              <button 
+                className={currentMode === 'css' ? 'text-primary border-b border-primary' : 'hover-gold'}
+                onClick={() => changeMode('css')}
+              >
+                css
+              </button>
             </div>
           </div>
 

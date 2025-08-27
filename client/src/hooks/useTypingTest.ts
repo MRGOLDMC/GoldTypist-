@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { getRandomSentence } from '@/data/sentences';
+import { getRandomSentence, type SentenceMode } from '@/data/sentences';
 
 export interface TypingStats {
   wpm: number;
@@ -16,6 +16,7 @@ export const useTypingTest = () => {
   const [isTestActive, setIsTestActive] = useState<boolean>(false);
   const [isTestComplete, setIsTestComplete] = useState<boolean>(false);
   const [stats, setStats] = useState<TypingStats | null>(null);
+  const [currentMode, setCurrentMode] = useState<SentenceMode>('english');
   
   const startTimeRef = useRef<number | null>(null);
   const correctCharsRef = useRef<number>(0);
@@ -23,10 +24,10 @@ export const useTypingTest = () => {
 
   // Initialize with a random sentence
   useEffect(() => {
-    const newSentence = getRandomSentence();
+    const newSentence = getRandomSentence(currentMode);
     setSentence(newSentence);
     sentenceRef.current = newSentence;
-  }, []);
+  }, [currentMode]);
 
   const calculateStats = useCallback((endTime: number, finalUserInput: string): TypingStats => {
     const timeTakenMs = endTime - (startTimeRef.current || endTime);
@@ -51,7 +52,7 @@ export const useTypingTest = () => {
   }, []);
 
   const startNewTest = useCallback(() => {
-    const newSentence = getRandomSentence();
+    const newSentence = getRandomSentence(currentMode);
     setSentence(newSentence);
     sentenceRef.current = newSentence;
     setCurrentIndex(0);
@@ -61,6 +62,23 @@ export const useTypingTest = () => {
     setStats(null);
     startTimeRef.current = null;
     correctCharsRef.current = 0;
+  }, [currentMode]);
+
+  const changeMode = useCallback((mode: SentenceMode) => {
+    setCurrentMode(mode);
+    // Auto-start new test when mode changes
+    setTimeout(() => {
+      const newSentence = getRandomSentence(mode);
+      setSentence(newSentence);
+      sentenceRef.current = newSentence;
+      setCurrentIndex(0);
+      setUserInput('');
+      setIsTestActive(false);
+      setIsTestComplete(false);
+      setStats(null);
+      startTimeRef.current = null;
+      correctCharsRef.current = 0;
+    }, 100);
   }, []);
 
   const completeTest = useCallback(() => {
@@ -142,8 +160,10 @@ export const useTypingTest = () => {
     isTestComplete,
     stats,
     progress,
+    currentMode,
     getCharacterStatus,
     handleKeyPress,
-    startNewTest
+    startNewTest,
+    changeMode
   };
 };
