@@ -74,13 +74,18 @@ export const useTypingTest = () => {
   }, [currentMode, includePunctuation, includeNumbers]);
 
   const changeMode = useCallback((mode: WordMode) => {
-    setCurrentMode(mode);
-    // Reset punctuation and numbers when switching to code modes
-    if (mode !== 'english') {
-      setIncludePunctuation(false);
-      setIncludeNumbers(false);
+    // If clicking the same mode that's already active, switch back to English
+    if (currentMode === mode && mode !== 'english') {
+      setCurrentMode('english');
+    } else {
+      setCurrentMode(mode);
+      // Reset punctuation and numbers when switching to code modes
+      if (mode !== 'english') {
+        setIncludePunctuation(false);
+        setIncludeNumbers(false);
+      }
     }
-  }, []);
+  }, [currentMode]);
 
   const completeTest = useCallback(() => {
     if (isTestActive) {
