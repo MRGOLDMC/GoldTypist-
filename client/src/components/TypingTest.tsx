@@ -18,7 +18,7 @@ const TypingTest = () => {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       // Prevent default behavior for certain keys
-      if (event.key === 'Backspace' || event.key === 'Enter') {
+      if (event.key === 'Backspace') {
         event.preventDefault();
       }
       
@@ -49,7 +49,7 @@ const TypingTest = () => {
       {/* Header */}
       <header className="pt-8 pb-4 text-center blur-content">
         <h1 className="text-2xl font-bold gold-gradient mb-2">
-          monkeytype
+          goldtypist
         </h1>
         <div className="flex justify-center space-x-4 text-sm text-muted-foreground">
           <span className="hover-gold cursor-pointer">punctuation</span>

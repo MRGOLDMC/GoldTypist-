@@ -19,10 +19,13 @@ export const useTypingTest = () => {
   
   const startTimeRef = useRef<number | null>(null);
   const correctCharsRef = useRef<number>(0);
+  const sentenceRef = useRef<string>('');
 
   // Initialize with a random sentence
   useEffect(() => {
-    setSentence(getRandomSentence());
+    const newSentence = getRandomSentence();
+    setSentence(newSentence);
+    sentenceRef.current = newSentence;
   }, []);
 
   const calculateStats = useCallback((endTime: number, finalUserInput: string): TypingStats => {
@@ -48,7 +51,9 @@ export const useTypingTest = () => {
   }, []);
 
   const startNewTest = useCallback(() => {
-    setSentence(getRandomSentence());
+    const newSentence = getRandomSentence();
+    setSentence(newSentence);
+    sentenceRef.current = newSentence;
     setCurrentIndex(0);
     setUserInput('');
     setIsTestActive(false);
@@ -72,16 +77,15 @@ export const useTypingTest = () => {
   const handleKeyPress = useCallback((key: string) => {
     if (isTestComplete) return;
 
-    // Start test on first keypress
-    if (!isTestActive && key !== 'Enter') {
+    // Start test on first keypress (ignore Enter)
+    if (!isTestActive && key !== 'Enter' && key.length === 1) {
       setIsTestActive(true);
       startTimeRef.current = Date.now();
       correctCharsRef.current = 0;
     }
 
-    // Handle Enter key to complete test
+    // Ignore Enter key completely
     if (key === 'Enter') {
-      completeTest();
       return;
     }
 
@@ -94,7 +98,7 @@ export const useTypingTest = () => {
         const newInput = userInput.slice(0, -1);
         correctCharsRef.current = 0;
         for (let i = 0; i < newInput.length; i++) {
-          if (newInput[i] === sentence[i]) {
+          if (newInput[i] === sentenceRef.current[i]) {
             correctCharsRef.current++;
           }
         }
@@ -103,30 +107,30 @@ export const useTypingTest = () => {
     }
 
     // Handle regular character input
-    if (currentIndex < sentence.length && key.length === 1) {
+    if (currentIndex < sentenceRef.current.length && key.length === 1) {
       const newInput = userInput + key;
       setUserInput(newInput);
       setCurrentIndex(prev => prev + 1);
 
       // Update correct character count
-      if (key === sentence[currentIndex]) {
+      if (key === sentenceRef.current[currentIndex]) {
         correctCharsRef.current++;
       }
 
       // Check if test is complete
-      if (currentIndex + 1 >= sentence.length) {
+      if (currentIndex + 1 >= sentenceRef.current.length) {
         setTimeout(completeTest, 100);
       }
     }
-  }, [isTestComplete, isTestActive, currentIndex, userInput, sentence, completeTest]);
+  }, [isTestComplete, isTestActive, currentIndex, userInput, completeTest]);
 
   const getCharacterStatus = useCallback((index: number): 'correct' | 'incorrect' | 'current' | 'pending' => {
     if (index === currentIndex) return 'current';
     if (index < userInput.length) {
-      return userInput[index] === sentence[index] ? 'correct' : 'incorrect';
+      return userInput[index] === sentenceRef.current[index] ? 'correct' : 'incorrect';
     }
     return 'pending';
-  }, [currentIndex, userInput, sentence]);
+  }, [currentIndex, userInput]);
 
   const progress = sentence.length > 0 ? (currentIndex / sentence.length) * 100 : 0;
 

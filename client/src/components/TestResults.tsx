@@ -49,7 +49,7 @@ const TestResults = ({ stats, onStartNew, sentence }: TestResultsProps) => {
       {/* Header */}
       <header className="pt-8 pb-4 text-center">
         <h1 className="text-2xl font-bold gold-gradient mb-2">
-          monkeytype
+          goldtypist
         </h1>
       </header>
 
