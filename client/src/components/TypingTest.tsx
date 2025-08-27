@@ -45,23 +45,41 @@ const TypingTest = () => {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-4xl">
+    <div className={`min-h-screen bg-background text-foreground typing-focus ${isTestActive ? 'active' : ''}`}>
       {/* Header */}
-      <header className="text-center mb-12">
-        <h1 className="text-4xl md:text-5xl font-bold mb-4 gold-gradient">
-          Gold Typist
+      <header className="pt-8 pb-4 text-center blur-content">
+        <h1 className="text-2xl font-bold gold-gradient mb-2">
+          monkeytype
         </h1>
-        <p className="text-muted-foreground text-lg">
-          Professional typing speed test
-        </p>
+        <div className="flex justify-center space-x-4 text-sm text-muted-foreground">
+          <span className="hover-gold cursor-pointer">punctuation</span>
+          <span className="hover-gold cursor-pointer">numbers</span>
+          <span className="text-primary">time</span>
+          <span className="hover-gold cursor-pointer">words</span>
+          <span className="hover-gold cursor-pointer">quote</span>
+          <span className="hover-gold cursor-pointer">zen</span>
+          <span className="hover-gold cursor-pointer">custom</span>
+        </div>
       </header>
 
-      {/* Typing Area */}
-      <main className="space-y-8">
-        <div className="bg-card rounded-lg border border-border p-8 md:p-12 shadow-2xl">
+      {/* Main Typing Area */}
+      <main className="flex flex-col items-center justify-center min-h-[60vh] px-4">
+        <div className="max-w-4xl mx-auto text-center">
+          {/* Time/Mode selector */}
+          <div className="mb-8 blur-content">
+            <div className="flex justify-center space-x-4 text-muted-foreground mb-4">
+              <button className="hover-gold">15</button>
+              <button className="hover-gold">30</button>
+              <button className="text-primary border-b border-primary">60</button>
+              <button className="hover-gold">120</button>
+              <button className="hover-gold">custom</button>
+            </div>
+          </div>
+
+          {/* Typing Text */}
           <div className="mb-8">
             <div 
-              className="text-2xl md:text-3xl leading-relaxed font-normal tracking-wide select-none"
+              className="typing-container text-center max-w-3xl mx-auto"
               data-testid="typing-text"
             >
               {sentence.split('').map((char, index) => {
@@ -79,53 +97,37 @@ const TypingTest = () => {
             </div>
           </div>
 
-          {/* Progress Bar */}
-          <div className="mb-6">
-            <div className="bg-muted rounded-full h-2 overflow-hidden">
-              <div 
-                className="bg-primary h-full transition-all duration-300"
-                style={{ width: `${progress}%` }}
-                data-testid="progress-bar"
-              />
-            </div>
-            <div className="flex justify-between mt-2 text-sm text-muted-foreground">
-              <span data-testid="current-progress">{currentIndex}</span>
-              <span data-testid="total-characters">{sentence.length} characters</span>
-            </div>
+          {/* Action Buttons */}
+          <div className="flex justify-center space-x-4 blur-content">
+            <button
+              onClick={startNewTest}
+              className="minimal-button"
+              data-testid="button-new-test"
+            >
+              ↻ restart test
+            </button>
+            <button className="minimal-button">
+              ⚙ settings
+            </button>
           </div>
 
-          {/* Instructions */}
-          <div className="text-center text-muted-foreground">
-            <p className="mb-2">
-              {isTestActive ? 'Keep typing...' : 'Start typing to begin the test'}
-            </p>
-            <p className="text-sm">
-              Press Enter when finished or complete the entire sentence
-            </p>
-          </div>
-        </div>
-
-        {/* New Test Button */}
-        <div className="text-center">
-          <button
-            onClick={startNewTest}
-            className="bg-secondary text-secondary-foreground px-8 py-3 rounded-lg font-medium hover:bg-secondary/90 transition-colors hover-gold"
-            data-testid="button-new-test"
-          >
-            New Test
-          </button>
+          {/* Stats display during typing */}
+          {isTestActive && (
+            <div className="mt-8 text-primary text-sm blur-content">
+              Progress: {Math.round(progress)}%
+            </div>
+          )}
         </div>
       </main>
 
       {/* Footer */}
-      <footer className="mt-16 text-center text-muted-foreground">
-        <div className="space-y-4">
-          <div className="flex justify-center space-x-8 text-sm">
-            <a href="#" className="hover-gold" data-testid="link-about">About</a>
-            <a href="#" className="hover-gold" data-testid="link-leaderboard">Leaderboard</a>
-            <a href="#" className="hover-gold" data-testid="link-settings">Settings</a>
-          </div>
-          <p className="text-xs">© 2024 Gold Typist. Enhance your typing skills with precision.</p>
+      <footer className="fixed bottom-0 left-0 right-0 p-4 text-center blur-content">
+        <div className="flex justify-center space-x-6 text-sm text-muted-foreground">
+          <a href="#" className="hover-gold">contact</a>
+          <a href="#" className="hover-gold">support</a>
+          <a href="#" className="hover-gold">github</a>
+          <a href="#" className="hover-gold">discord</a>
+          <a href="#" className="hover-gold">twitter</a>
         </div>
       </footer>
     </div>
