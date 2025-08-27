@@ -18,6 +18,8 @@ export const useTypingTest = () => {
   const [isTestComplete, setIsTestComplete] = useState<boolean>(false);
   const [stats, setStats] = useState<TypingStats | null>(null);
   const [currentMode, setCurrentMode] = useState<WordMode>('english');
+  const [includePunctuation, setIncludePunctuation] = useState<boolean>(false);
+  const [includeNumbers, setIncludeNumbers] = useState<boolean>(false);
   
   const startTimeRef = useRef<number | null>(null);
   const correctCharsRef = useRef<number>(0);
@@ -35,7 +37,7 @@ export const useTypingTest = () => {
     setIsTestActive(false);
     setIsTestComplete(false);
     setStats(null);
-  }, [currentMode]);
+  }, [currentMode, includePunctuation, includeNumbers]);
 
   const calculateStats = useCallback(() => {
     if (startTimeRef.current) {
@@ -73,6 +75,11 @@ export const useTypingTest = () => {
 
   const changeMode = useCallback((mode: WordMode) => {
     setCurrentMode(mode);
+    // Reset punctuation and numbers when switching to code modes
+    if (mode !== 'english') {
+      setIncludePunctuation(false);
+      setIncludeNumbers(false);
+    }
   }, []);
 
   const completeTest = useCallback(() => {
@@ -177,6 +184,14 @@ export const useTypingTest = () => {
 
   const progress = words.length > 0 ? Math.min((currentWordIndex / 50) * 100, 100) : 0;
 
+  const togglePunctuation = useCallback(() => {
+    setIncludePunctuation(prev => !prev);
+  }, []);
+
+  const toggleNumbers = useCallback(() => {
+    setIncludeNumbers(prev => !prev);
+  }, []);
+
   return {
     words: getVisibleWords(),
     allWords: words,
@@ -188,9 +203,13 @@ export const useTypingTest = () => {
     stats,
     progress,
     currentMode,
+    includePunctuation,
+    includeNumbers,
     getCharacterStatus,
     handleKeyPress,
     startNewTest,
-    changeMode
+    changeMode,
+    togglePunctuation,
+    toggleNumbers
   };
 };

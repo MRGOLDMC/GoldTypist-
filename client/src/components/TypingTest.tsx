@@ -13,10 +13,14 @@ const TypingTest = () => {
     stats,
     progress,
     currentMode,
+    includePunctuation,
+    includeNumbers,
     getCharacterStatus,
     handleKeyPress,
     startNewTest,
-    changeMode
+    changeMode,
+    togglePunctuation,
+    toggleNumbers
   } = useTypingTest();
 
   useEffect(() => {
@@ -70,11 +74,24 @@ const TypingTest = () => {
               <button 
                 className={currentMode === 'english' ? 'text-primary border-b border-primary' : 'hover-gold'}
                 onClick={() => changeMode('english')}
+                disabled={currentMode !== 'english' && ['python', 'html', 'react', 'javascript', 'css'].includes(currentMode)}
               >
                 english
               </button>
-              <button className="hover-gold">+ punctuation</button>
-              <button className="hover-gold">+ numbers</button>
+              <button 
+                className={includePunctuation ? 'text-primary border-b border-primary' : 'hover-gold'}
+                onClick={togglePunctuation}
+                disabled={currentMode !== 'english'}
+              >
+                + punctuation
+              </button>
+              <button 
+                className={includeNumbers ? 'text-primary border-b border-primary' : 'hover-gold'}
+                onClick={toggleNumbers}
+                disabled={currentMode !== 'english'}
+              >
+                + numbers
+              </button>
             </div>
             <div className="flex justify-center space-x-4 text-sm text-muted-foreground">
               <button 
